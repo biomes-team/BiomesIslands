@@ -24,7 +24,7 @@ namespace BiomesIslands
 
         public static IntVec3 FindAquaticSpawnPointNear(IntVec3 start, Map map, int radius)
         {
-            if (CellFinder.TryFindRandomCellNear(start, map, radius, (IntVec3 c) => map.terrainGrid.TerrainAt(c).IsWater, out IntVec3 initialSpawn))
+            if (CellFinder.TryFindRandomCellNear(start, map, radius, (IntVec3 c) => c.InBounds(map) && map.terrainGrid.TerrainAt(c).IsWater, out IntVec3 initialSpawn))
             {
                 return initialSpawn;
             }
